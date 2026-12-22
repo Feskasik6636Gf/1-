@@ -66,7 +66,9 @@ export const GEAR={
   driver(g,q,p){const x=(p.yaw||0)*4;g.beginPath();g.moveTo(-10+x,q.shY+1);g.lineTo(9+x,q.hipY+2);g.strokeStyle=INK;g.lineWidth=4.8;g.stroke();g.strokeStyle='#5d5a78';g.lineWidth=3.3;g.stroke();}
 };
 // hang the gear, and anything in `hold`, on every actor of every shot
-export function dress(shots,dur){shots.forEach((sh,i)=>{for(const a of sh.actors||[]){const gear=GEAR[a.id],hold=a.hold;if(!gear&&!hold)continue;
+export function dress(shots,dur){shots.forEach((sh,i)=>{const len=(shots[i+1]?.start??dur)-sh.start;
+    if(Array.isArray(sh.cam))for(const[k,c]of sh.cam.entries())if(k&&c.t===undefined)c.t=len; // the kit reads a missing time as 0, so say it
+    for(const a of sh.actors||[]){const gear=GEAR[a.id],hold=a.hold;if(!gear&&!hold)continue;
     const alive=['avenue','pool'].includes(sh.set)?1:0,act=(a.act||[{t:0}]).map((k,j)=>j?k:{...k,alive});const start=sh.start;
     a.act=act.map(k=>({...k,prop:(g,q)=>{const p=Studio.prototype.pose.call({s:{}},{act},q.t-start,q.t);g.save();gear&&gear(g,q,p);g.restore();g.save();hold&&hold(g,q,p);g.restore();}}));}
     for(const p of sh.props||[])if(p.tick)p.motion=(o,t)=>o.userData.tick(t-(p.t0||0));});return shots;}

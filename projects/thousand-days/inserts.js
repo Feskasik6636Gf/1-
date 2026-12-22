@@ -14,7 +14,7 @@ export const inserts={
     g.save();g.translate(wx,wy);g.rotate(2.8);g.scale(s,s);bigHand(g,'pinch',0,'#f0593a','#fff1d6');g.restore();
     if(t>=pull&&t<pull+.45){const q=(t-pull)/.45;g.strokeStyle=`rgba(255,248,210,${1-q})`;g.lineCap='round';g.lineWidth=9*k*(1-q);for(let i=0;i<9;i++){const a=-2.9+i*.33,r=(150+190*ease.out(q))*k;g.beginPath();g.moveTo(cx+Math.cos(a)*r,py+Math.sin(a)*r);g.lineTo(cx+Math.cos(a)*(r+70*k*(1-q)),py+Math.sin(a)*(r+70*k*(1-q)));g.stroke();}}},
   // Death's brass stopwatch: eleven seconds, and they are already going
-  timer(g,W,H,t,sh){bokeh(g,W,H,t,'#8ea1cc','#2f3a72');const k=H/1080,left=sh.from-t,n=Math.ceil(left-.0001),tick=1-clamp((sh.from-left)%1/.16);g.save();g.translate(W*.5,H*1.2);g.rotate(Math.sin(t*2)*.01);g.scale(2.35*k,2.35*k);bigHand(g,'open',0,'#2f2b4d','#5a6596');g.restore();
+  timer(g,W,H,t,sh){bokeh(g,W,H,t,'#8ea1cc','#2f3a72');const k=H/1080,left=sh.from-t,n=Math.ceil(left-.0001),tick=1-clamp((n-left)/.16);g.save();g.translate(W*.5,H*1.2);g.rotate(Math.sin(t*2)*.01);g.scale(2.35*k,2.35*k);bigHand(g,'open',0,'#2f2b4d','#5a6596');g.restore();
     g.save();g.translate(W*.5,H*.47+tick*6*k);const z=k*(1+tick*.025+t*.03);g.scale(z,z);g.rotate(Math.sin(t*3)*.012);
     g.strokeStyle=INK;g.lineWidth=34;g.beginPath();g.moveTo(0,-400);g.quadraticCurveTo(90,-560,260,-700);g.stroke();g.strokeStyle='#e0ab3e';g.lineWidth=17;g.setLineDash([26,12]);g.stroke();g.setLineDash([]);
     g.strokeStyle=INK;g.lineWidth=12;g.fillStyle='#e0ab3e';g.beginPath();g.roundRect(-44,-436,88,90,18);g.fill();g.stroke();for(const s of[-1,1]){g.save();g.rotate(s*.62);g.beginPath();g.roundRect(-26,-398,52,60,12);g.fill();g.stroke();g.restore();}

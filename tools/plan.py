@@ -13,4 +13,4 @@ if mode == "video":
     dur = float(r.get("dur") or json.load(open(f"{p}/vo.json"))["dur"])
     pieces = math.ceil(dur / 8); n = min(16, max(1, pieces)); per = math.ceil(pieces / n)
     shards = [{"n": f"{i:03d}", "a": i * per * 8, "b": round(min(dur, (i + 1) * per * 8), 3)} for i in range(n) if i * per * 8 < dur]
-for k, v in dict(mode=mode, project=p, size=size, times=times, name=os.path.basename(p), shards=json.dumps(shards)).items(): print(f"{k}={v}")
+for k, v in dict(mode=mode, project=p, size=size, times=times, name=os.path.basename(p), per=int(r.get('per', 1)), shards=json.dumps(shards)).items(): print(f"{k}={v}")

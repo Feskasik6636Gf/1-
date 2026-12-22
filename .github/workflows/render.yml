@@ -32,7 +32,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash tools/prepare.sh
-      - run: python3 inkorama-animation/scripts/render.py "$PROJECT" "$MODE" $TIMES --size "$SIZE" --per "$PER"
+      - name: frames
+        run: |
+          r="python3 inkorama-animation/scripts/render.py $PROJECT"
+          if [ "$MODE" = sheet ]; then
+            $r sheet --size "$SIZE" --per "$PER"
+            if [ -n "$TIMES" ]; then $r stills $TIMES --size "$SIZE"; fi
+          else $r "$MODE" $TIMES --size "$SIZE"; fi
       - run: bash tools/publish.sh "$PROJECT"/out/*.jpg
   shard:
     needs: plan

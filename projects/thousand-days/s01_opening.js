@@ -13,7 +13,7 @@ export default function(vo,{L,W}){
     actors:[{id:'death',pos:[-.35,-.35],hold:inR({up:70,down:47,blade:.88}),act:[{t:0,pose:'idle',face:'flat',yaw:.05,hR:[25,-44],gR:'fist',hL:[-20,-31]},{t:.55,yaw:.5,look:[1,-.6]},{t:1.35,face:'smile',yaw:.1,look:[0,0]}]}],
     sfx:[{t:.05,n:'whoosh',g:.7},{t:.45,n:'flap'},{t:1.5,n:'ding',g:.7}]});
   s=W(0,'teaching')-.05;const pop=W(0,'life')-s+.02,beats=[.12,.5,.88,1.26];
-  add({id:'cpr',start:s,set:'station',light:under,cam:[{t:0,pos:[-.1,1.3,2.95],at:[-.32,.84,-.2],fov:47},{t:pop,pos:[-.12,1.26,2.75],at:[-.35,.84,-.2],fov:47},{t:pop+.3,pos:[-.2,1.3,2.95],at:[-.55,.94,-.2],fov:47,ease:'out'}],
+  add({id:'cpr',start:s,set:'station',light:under,cam:[{t:0,pos:[-.1,1.3,2.95],at:[-.32,.9,-.2],fov:47},{t:pop,pos:[-.12,1.26,2.75],at:[-.35,.9,-.2],fov:47},{t:pop+.3,pos:[-.2,1.3,2.95],at:[-.55,.94,-.2],fov:47,ease:'out'}],
     props:[{type:'dummy',id:'d',pos:[.12,0,.62],args:[beats],tick:1},{type:'dummyHead',id:'dh',pos:[.12,0,.62],args:[pop],tick:1}],
     actors:[{id:'death',pos:[-1.25,-.55],act:[{t:0,pose:'crossed',face:'flat',yaw:.45},{t:pop+.1,face:'worried',yaw:0,look:[0,1]},{t:pop+.45,face:'closed',tilt:-5}]},
       {id:'you',pos:[.16,.12],act:[{t:0,pose:'crouch',face:'angry',hL:[-5,-32],hR:[6,-32],gL:'fist',gR:'fist',yaw:-.1},...beats.flatMap((b,i)=>[{t:b,hL:[-5,-27],hR:[6,-27],drop:16,pop:.1},{t:b+.16,hL:[-5,-33],hR:[6,-33],drop:11,pop:.14,...(i===2?{face:'smug'}:{})}]),{t:pop+.04,face:'scared',hL:[-24,-46],hR:[24,-46],gL:'open',gR:'open',drop:9,yaw:-.5}]}],
@@ -59,9 +59,9 @@ export default function(vo,{L,W}){
   s=W(5,'and')-.05;
   add({id:'eleven',start:s,insert:'timer',mood:'day',from:10.78,sfx:[{t:0,n:'ding',g:.5},{t:.02,n:'tick'},{t:.4,n:'tick'},{t:.78,n:'tick',g:1.5}]});
   s=W(5,'to')-.05;
-  add({id:'jump',start:s,set:'bridge',light:{...storm,amb:2.5},cam:[{t:0,pos:[1.75,-.75,-7.0],at:[1.35,.62,-2.2],fov:42,roll:-3},{t:.3,pos:[1.75,-.75,-7.0],at:[1.35,.7,-2.2],fov:42,roll:-2},{pos:[1.7,-1.0,-7.3],at:[1.42,-.35,-3.2],fov:46,roll:4}],
+  add({id:'jump',start:s,set:'bridge',light:{...storm,amb:2.5},cam:[{t:0,pos:[1.75,-.75,-7.0],at:[1.4,.72,-2.2],fov:42,roll:-3},{t:.32,pos:[1.75,-.75,-7.0],at:[1.4,1.12,-2.2],fov:42,roll:-2},{t:.85,pos:[1.73,-.88,-7.15],at:[1.42,.92,-2.6],fov:44,roll:1},{pos:[1.7,-1.0,-7.3],at:[1.46,.12,-3.2],fov:46,roll:4}],
     actors:[{id:'death',pos:[2.95,-1.75],act:[{t:0,pose:'idle',face:'worried',yaw:.3},{t:.5,yaw:.45,look:[.6,.8]}]},
-      {id:'you',pos:[1.28,-1.95],noBlob:true,hold:inR({up:55,down:46,dir:-1}),move:[{t:.26,pos:[1.5,-5.15],pop:1.13,ease:'lin'}],act:[{t:0,pose:'crouch',face:'angry',hR:[27,-46],hL:[-28,-44],gR:'fist',gL:'fist',sr:.1,yaw:-.1},{t:.24,pose:'cheer',feet:'crouch',face:'yell',hR:[27,-58],hL:[-31,-68],gL:'open',sr:.1,jump:.5,pop:.32,ease:'out'},{t:.56,jump:-1.2,tilt:-4,sr:.22,pop:.86,ease:'in'}]}],
+      {id:'you',pos:[1.28,-1.95],noBlob:true,hold:inR({up:55,down:46,dir:-1}),move:[{t:.26,pos:[1.5,-5.15],pop:1.13,ease:'lin'}],act:[{t:0,pose:'crouch',face:'angry',hR:[27,-46],hL:[-28,-44],gR:'fist',gL:'fist',sr:.1,yaw:-.1},{t:.24,pose:'cheer',feet:'crouch',face:'yell',hR:[27,-58],hL:[-31,-68],gL:'open',sr:.1,jump:.3,pop:.26,ease:'out'},{t:.5,jump:-.05,tilt:-4,sr:.2,pop:.3,ease:'in'},{t:.8,jump:-1.25,pop:.58,ease:'lin'}]}],
     over:[rain,{type:'lines',t:.56,d:.9}],sfx:[{t:0,n:'rainbed',g:.8},{t:.24,n:'whoosh',g:1.3},{t:1.0,n:'whoosh',g:.7}]});
   // --- the last thing you remember
   s=L(6)-.05;
@@ -96,10 +96,10 @@ export default function(vo,{L,W}){
   add({id:'promised',start:s,set:'pool',cam:[{t:0,pos:[-1.55,1.2,3.5],at:[-1.35,.98,.4],fov:40},{pos:[-1.5,1.2,3.25],at:[-1.32,1.0,.4],fov:40}],dof:2,
     actors:[{id:'you',pos:[-1.85,.45],act:[{t:0,pose:'idle',face:'smug',yaw:.4,hR:[13,-34],gR:'fist'},{t:.22,pose:'pointUp',face:'smug',yaw:.45,hR:[34,-64]}]},{id:'june',pos:[-.8,.5],act:[{t:0,pose:'clasp',face:'sweet',yaw:-.5},{t:.5,pose:'cheer',face:'happy',grin:.8,lift:4,yaw:-.3}]}],over:[{type:'flash',t:0,d:.2,a:.6}],sfx:[{t:0,n:'whoosh',g:.7},{t:.24,n:'ding',g:.8}]});
   s=jump;const j=W(8,'jumped')-s-.04,hit=1.46;
-  add({id:'high board',start:s,set:'pool',shake:[{t:hit,a:.05,d:.45}],cam:[{t:0,pos:[3.0,1.0,2.3],at:[1.05,4.65,-2.6],fov:46},{t:j+.32,pos:[3.0,1.02,2.3],at:[1.35,4.85,-2.6],fov:46},{t:hit,pos:[2.95,1.12,2.4],at:[1.95,.85,-2.4],fov:46,ease:'in'},{pos:[2.92,1.12,2.35],at:[2.0,.95,-2.4],fov:46}],
+  add({id:'high board',start:s,set:'pool',shake:[{t:hit,a:.05,d:.45}],cam:[{t:0,pos:[3.0,1.0,2.3],at:[1.0,4.72,-2.6],fov:36},{t:j+.32,pos:[3.0,1.02,2.3],at:[1.45,4.95,-2.6],fov:38},{t:hit,pos:[2.95,1.12,2.4],at:[1.95,.85,-2.4],fov:46,ease:'in'},{pos:[2.92,1.12,2.35],at:[2.0,.95,-2.4],fov:46}],
     props:[{type:'splash',pos:[1.95,-.1,-2.6],args:[hit],tick:1}],
-    actors:[{id:'june',pos:[.55,-2.6],y:4.22,noBlob:true,move:[{t:0,pos:[1.72,-2.6],pop:j,ease:'lin'},{t:j,pos:[1.95,-2.6],pop:1.05,ease:'lin'}],act:[{t:0,pose:'walk',face:'happy',grin:1,yaw:.4,pace:22,holdArms:1,hL:[-30,-62],hR:[30,-62],gL:'open',gR:'open'},{t:j-.02,pose:'cheer',face:'happy',grin:1.1,gL:'open',gR:'open',feet:'crouch',drop:0,jump:.62,yaw:.1,pop:.3,ease:'out'},{t:j+.31,jump:-4.9,pop:hit-j-.27,ease:'in',hL:[-9,-30],hR:[9,-30],gL:'fist',gR:'fist',drop:8}]},
-      {id:'you',pos:[3.62,.34],act:[{t:0,pose:'idle',face:'smug',yaw:-.5,look:[-.6,-1.4]},{t:j+.35,face:'scared',look:[0,-1]},{t:hit+.24,face:'closed',yaw:-.1,hL:[-24,-44],hR:[24,-44],gL:'open',gR:'open',sweat:1,pop:.12},{t:hit+.7,face:'flat',yaw:0,look:[0,0]}]}],
+    actors:[{id:'june',pos:[.55,-2.6],y:4.22,noBlob:true,move:[{t:0,pos:[1.72,-2.6],pop:j,ease:'lin'},{t:j,pos:[1.95,-2.6],pop:1.05,ease:'lin'}],act:[{t:0,pose:'walk',face:'happy',grin:1,yaw:.4,pace:22,holdArms:1,hL:[-30,-62],hR:[30,-62],gL:'open',gR:'open'},{t:j-.02,pose:'cheer',face:'happy',grin:1.1,gL:'open',gR:'open',feet:'crouch',drop:0,jump:.62,yaw:.1,pop:.3,ease:'out'},{t:j+.31,jump:-6,pop:hit-j-.2,ease:'in',hL:[-9,-30],hR:[9,-30],gL:'fist',gR:'fist',drop:8},{t:hit+.46,pose:'cheer',face:'happy',grin:1.1,jump:-4.86,yaw:.25,gL:'open',gR:'open',drop:0,pop:.24}]},
+      {id:'you',pos:[3.5,.34],act:[{t:0,pose:'idle',face:'smug',yaw:-.5,look:[-.6,-1.4]},{t:j+.35,face:'scared',look:[0,-1]},{t:hit+.24,face:'closed',yaw:-.1,hL:[-24,-44],hR:[24,-44],gL:'open',gR:'open',sweat:1,pop:.12},{t:hit+.7,face:'flat',yaw:0,look:[0,0]}]}],
     over:[{type:'drops',t:hit+.2}],sfx:[{t:0,n:'step'},{t:.14,n:'step'},{t:j,n:'boing',g:1},{t:j+.42,n:'whoosh',g:1.1},{t:hit,n:'splash',g:1.3},{t:hit+.24,n:'splash',g:.5}]});
   return S;
 }
